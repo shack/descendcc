@@ -2,11 +2,5 @@ name = "descendcc"
 version = "0.1.0"
 defaultTargets = ["DescendCC"]
 
-# The generic small-step framework (`Mean.Correct`, namespace `Smallstep`)
-# comes from the working tree of the neighbouring `mean` project.
-[[require]]
-name = "mean"
-path = "../mean"
-
 [[lean_lib]]
 name = "DescendCC"

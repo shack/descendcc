@@ -1,6 +1,6 @@
 module
 
-public import Mean.Correct
+public import DescendCC.Smallstep
 
 /-!
 # Threads

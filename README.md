@@ -12,9 +12,8 @@ That well-typed Descend programs do not go wrong is a separate theorem, which th
 
 ## Building
 
-The package uses the generic small-step framework `Mean.Correct` (namespace `Smallstep`) from the neighbouring project `../mean`.
-It is a path dependency, so `../mean` must exist, and its working tree is used as it is.
-Then
+The package depends only on Lean's core library.
+Build it with
 
 ```sh
 lake build
@@ -51,6 +50,7 @@ Decisions built into the definitions:
 
 ## Structure
 
+- [`DescendCC/Smallstep.lean`](DescendCC/Smallstep.lean): the generic CompCert-style framework (namespace `Smallstep`): semantics with traces, behaviours, forward and backward simulations and their composition; a copy of `Mean/Correct.lean` from the `mean` project.
 - [`DescendCC/Thread.lean`](DescendCC/Thread.lean): per-thread languages (`ThreadLang`), whose steps touch memory only through an `Access` label, and the conditions `WellBehaved` that the schedule-independence proof needs.
 - [`DescendCC/Kernel.lean`](DescendCC/Kernel.lean): data races, the sequential thread-major semantics `KernelSeq`, and the interleaving semantics `PStep`.
 - [`DescendCC/Determinism.lean`](DescendCC/Determinism.lean): the sequential semantics is deterministic (`KernelSeq.det`).
@@ -96,6 +96,6 @@ Left out at first, and why:
 ## References
 
 - B. Köpcke, S. Gorlatch, M. Steuwer. [Descend: A Safe GPU Systems Programming Language](https://doi.org/10.1145/3656411). PLDI 2024.
-- X. Leroy. [A formally verified compiler back-end](https://doi.org/10.1007/s10817-009-9155-4). JAR 2009. The framework in `Mean.Correct` follows CompCert's `Smallstep.v` and `Behaviors.v`.
+- X. Leroy. [A formally verified compiler back-end](https://doi.org/10.1007/s10817-009-9155-4). JAR 2009. The framework in `DescendCC.Smallstep` follows CompCert's `Smallstep.v` and `Behaviors.v`.
 - A. Betts et al. GPUVerify: a verifier for GPU kernels. OOPSLA 2012. Barrier semantics and the reduction to sequential reasoning.
 - de Castelnau, Koehler, Charguéraud, Pit-Claudel. [Source-to-Source Transformations for GPU Code Generation](https://arxiv.org/abs/2605.13864). 2026. Proof-preserving transformations of GPU code (OptiGPU).

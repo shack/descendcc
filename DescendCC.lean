@@ -3,6 +3,7 @@
 
 module
 
+public import DescendCC.Smallstep
 public import DescendCC.Thread
 public import DescendCC.Kernel
 public import DescendCC.Determinism
